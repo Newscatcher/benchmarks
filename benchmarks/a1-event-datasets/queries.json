@@ -1,0 +1,1241 @@
+{
+ "window": [
+  "2026-10-25",
+  "2026-11-24"
+ ],
+ "prompt_suffix": "Return up to 50 rows, one per distinct qualifying event, as many as you can verify. Each row must cite a source URL that reports it. Do not include events outside the date window or that miss the criteria.",
+ "tasks": [
+  {
+   "id": "us_plant_closures",
+   "group": "Corporate",
+   "task": "Factory or manufacturing plant closures announced in the United States between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "location",
+     "type": "string",
+     "description": "City and state"
+    },
+    {
+     "name": "jobs_affected",
+     "type": "integer",
+     "nullable": true,
+     "description": "Jobs affected, if reported"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company",
+    "location"
+   ]
+  },
+  {
+   "id": "bankruptcies",
+   "group": "Corporate",
+   "task": "Companies that filed for bankruptcy (Chapter 11 or the local equivalent) between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "country",
+     "type": "string",
+     "description": "Country of filing"
+    },
+    {
+     "name": "liabilities_usd_millions",
+     "type": "number",
+     "nullable": true,
+     "description": "Reported liabilities in USD millions"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company"
+   ]
+  },
+  {
+   "id": "retail_store_closures",
+   "group": "Corporate",
+   "task": "Retail chains that announced store closures in the United States or the United Kingdom between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Retailer"
+    },
+    {
+     "name": "country",
+     "type": "string",
+     "description": "US or UK"
+    },
+    {
+     "name": "stores_closing",
+     "type": "integer",
+     "nullable": true,
+     "description": "Number of stores closing, if reported"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company"
+   ]
+  },
+  {
+   "id": "french_job_cuts",
+   "group": "Corporate",
+   "task": "French companies that announced job cuts (suppressions de postes, plan social) in France between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "jobs_cut",
+     "type": "integer",
+     "nullable": true,
+     "description": "Number of jobs cut, if reported"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company"
+   ]
+  },
+  {
+   "id": "spanish_layoffs",
+   "group": "Corporate",
+   "task": "Spanish companies that announced layoffs (despidos, ERE) in Spain between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "jobs_cut",
+     "type": "integer",
+     "nullable": true,
+     "description": "Number of jobs cut, if reported"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company"
+   ]
+  },
+  {
+   "id": "game_studio_cuts",
+   "group": "Corporate",
+   "task": "Video game studios that announced layoffs or closures between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "studio",
+     "type": "string",
+     "description": "Studio"
+    },
+    {
+     "name": "parent",
+     "type": "string",
+     "nullable": true,
+     "description": "Parent company"
+    },
+    {
+     "name": "jobs_cut",
+     "type": "integer",
+     "nullable": true,
+     "description": "Jobs cut, if reported"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "studio"
+   ]
+  },
+  {
+   "id": "us_bank_deals",
+   "group": "Corporate",
+   "task": "Bank mergers or acquisitions announced in the United States between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "acquirer",
+     "type": "string",
+     "description": "Buying bank or company"
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "description": "Bank being acquired"
+    },
+    {
+     "name": "value_usd_millions",
+     "type": "number",
+     "nullable": true,
+     "description": "Deal value in USD millions, if disclosed"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "acquirer",
+    "target"
+   ]
+  },
+  {
+   "id": "pharma_acquisitions",
+   "group": "Corporate",
+   "task": "Acquisitions of drug or biotech companies worth at least $500 million announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "acquirer",
+     "type": "string",
+     "description": "Buyer"
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "description": "Company acquired"
+    },
+    {
+     "name": "value_usd_billions",
+     "type": "number",
+     "nullable": true,
+     "description": "Deal value in USD billions"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "acquirer",
+    "target"
+   ]
+  },
+  {
+   "id": "stock_splits",
+   "group": "Corporate",
+   "task": "Stock splits announced by publicly listed companies between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "ratio",
+     "type": "string",
+     "description": "Split ratio, e.g. 10-for-1"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company"
+   ]
+  },
+  {
+   "id": "fund_closes",
+   "group": "Corporate",
+   "task": "Venture capital or private equity funds of at least $250 million that announced a final close or new fund between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "firm",
+     "type": "string",
+     "description": "Investment firm"
+    },
+    {
+     "name": "fund",
+     "type": "string",
+     "description": "Fund name"
+    },
+    {
+     "name": "size_usd_millions",
+     "type": "number",
+     "nullable": true,
+     "description": "Fund size in USD millions"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "firm",
+    "fund"
+   ]
+  },
+  {
+   "id": "executive_fraud_charges",
+   "group": "Corporate",
+   "task": "Corporate executives charged with or arrested for fraud anywhere in the world between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "person",
+     "type": "string",
+     "description": "Executive"
+    },
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "charge",
+     "type": "string",
+     "description": "Charge"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "person"
+   ]
+  },
+  {
+   "id": "ai_partnerships",
+   "group": "Tech and AI",
+   "task": "Partnerships, compute deals or strategic investments involving an AI company, worth at least $100 million, announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "party_a",
+     "type": "string",
+     "description": "First party"
+    },
+    {
+     "name": "party_b",
+     "type": "string",
+     "description": "Second party"
+    },
+    {
+     "name": "value_usd_millions",
+     "type": "number",
+     "nullable": true,
+     "description": "Deal value in USD millions"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "party_a",
+    "party_b"
+   ]
+  },
+  {
+   "id": "ai_copyright_lawsuits",
+   "group": "Tech and AI",
+   "task": "Lawsuits filed against AI companies over copyright, training data or scraping between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "plaintiff",
+     "type": "string",
+     "description": "Who sued"
+    },
+    {
+     "name": "defendant",
+     "type": "string",
+     "description": "AI company sued"
+    },
+    {
+     "name": "court",
+     "type": "string",
+     "nullable": true,
+     "description": "Court or jurisdiction"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "plaintiff",
+    "defendant"
+   ]
+  },
+  {
+   "id": "ai_lab_exec_departures",
+   "group": "Tech and AI",
+   "task": "Senior executives (C-level, VP or head of a major team) who left a major AI lab (such as OpenAI, Anthropic, Google DeepMind, Meta AI, xAI or Mistral) between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "person",
+     "type": "string",
+     "description": "Executive"
+    },
+    {
+     "name": "lab",
+     "type": "string",
+     "description": "AI lab"
+    },
+    {
+     "name": "role",
+     "type": "string",
+     "description": "Role they held"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "person"
+   ]
+  },
+  {
+   "id": "datacenter_investments",
+   "group": "Tech and AI",
+   "task": "Data center construction or investment announcements worth at least $1 billion, anywhere in the world, between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company investing"
+    },
+    {
+     "name": "location",
+     "type": "string",
+     "description": "City/region and country"
+    },
+    {
+     "name": "amount_usd_billions",
+     "type": "number",
+     "nullable": true,
+     "description": "Investment in USD billions"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company",
+    "location"
+   ]
+  },
+  {
+   "id": "chip_fab_investments",
+   "group": "Tech and AI",
+   "task": "Semiconductor fab or chip plant investments announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "location",
+     "type": "string",
+     "description": "City/region and country"
+    },
+    {
+     "name": "amount_usd_billions",
+     "type": "number",
+     "nullable": true,
+     "description": "Investment in USD billions, if stated"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "company",
+    "location"
+   ]
+  },
+  {
+   "id": "service_outages",
+   "group": "Tech and AI",
+   "task": "Major outages of online services or cloud platforms reported between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "service",
+     "type": "string",
+     "description": "Service or platform"
+    },
+    {
+     "name": "duration",
+     "type": "string",
+     "nullable": true,
+     "description": "How long it lasted, if reported"
+    },
+    {
+     "name": "cause",
+     "type": "string",
+     "nullable": true,
+     "description": "Cause, if reported"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "service",
+    "event_date"
+   ]
+  },
+  {
+   "id": "smartphone_launches",
+   "group": "Tech and AI",
+   "task": "Smartphone models launched or officially announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "brand",
+     "type": "string",
+     "description": "Brand"
+    },
+    {
+     "name": "model",
+     "type": "string",
+     "description": "Phone model"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "model"
+   ]
+  },
+  {
+   "id": "ev_launches",
+   "group": "Tech and AI",
+   "task": "New electric vehicle models unveiled or launched by automakers between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "automaker",
+     "type": "string",
+     "description": "Automaker"
+    },
+    {
+     "name": "model",
+     "type": "string",
+     "description": "Model name"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "model"
+   ]
+  },
+  {
+   "id": "crypto_hacks",
+   "group": "Security",
+   "task": "Hacks or exploits of crypto exchanges or DeFi protocols reported between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "platform",
+     "type": "string",
+     "description": "Exchange or protocol"
+    },
+    {
+     "name": "amount_stolen_usd_millions",
+     "type": "number",
+     "nullable": true,
+     "description": "Amount stolen in USD millions"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "platform"
+   ]
+  },
+  {
+   "id": "government_cyberattacks",
+   "group": "Security",
+   "task": "Cyberattacks or ransomware attacks on city, county, state or national government agencies reported between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "agency",
+     "type": "string",
+     "description": "Government body attacked"
+    },
+    {
+     "name": "country",
+     "type": "string",
+     "description": "Country"
+    },
+    {
+     "name": "attack_type",
+     "type": "string",
+     "description": "e.g. ransomware, DDoS, breach"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "agency"
+   ]
+  },
+  {
+   "id": "fda_approvals",
+   "group": "Regulation and policy",
+   "task": "New drug or biologic approvals by the US FDA announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "drug_name",
+     "type": "string",
+     "description": "Drug or biologic name"
+    },
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Company"
+    },
+    {
+     "name": "indication",
+     "type": "string",
+     "description": "What it treats"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "drug_name"
+   ]
+  },
+  {
+   "id": "phase3_results",
+   "group": "Regulation and policy",
+   "task": "Phase 3 clinical trial results announced by drug companies between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "company",
+     "type": "string",
+     "description": "Sponsor"
+    },
+    {
+     "name": "drug",
+     "type": "string",
+     "description": "Drug name"
+    },
+    {
+     "name": "outcome",
+     "type": "string",
+     "description": "positive, negative or mixed"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "drug"
+   ]
+  },
+  {
+   "id": "sanctions",
+   "group": "Regulation and policy",
+   "task": "New sanctions announced by the United States, the European Union or the United Kingdom against named companies, individuals or vessels between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "authority",
+     "type": "string",
+     "description": "US, EU or UK body imposing the sanctions"
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "description": "Main target (company, person, country program or group)"
+    },
+    {
+     "name": "reason",
+     "type": "string",
+     "description": "Stated reason"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "authority",
+    "target"
+   ]
+  },
+  {
+   "id": "new_tariffs",
+   "group": "Regulation and policy",
+   "task": "New tariffs announced or imposed by any national government or the EU between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "imposed_by",
+     "type": "string",
+     "description": "Country or bloc imposing the tariff"
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "description": "Target country and/or products"
+    },
+    {
+     "name": "rate",
+     "type": "string",
+     "nullable": true,
+     "description": "Tariff rate, if stated"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "imposed_by",
+    "target"
+   ]
+  },
+  {
+   "id": "antitrust_actions",
+   "group": "Regulation and policy",
+   "task": "Antitrust or competition investigations opened, or charges filed, by the European Commission, US FTC or DOJ, or UK CMA between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "authority",
+     "type": "string",
+     "description": "Authority"
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "description": "Company investigated or charged"
+    },
+    {
+     "name": "matter",
+     "type": "string",
+     "description": "What it is about"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "authority",
+    "target"
+   ]
+  },
+  {
+   "id": "vehicle_recalls",
+   "group": "Regulation and policy",
+   "task": "Vehicle recalls affecting at least 10,000 vehicles announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "automaker",
+     "type": "string",
+     "description": "Automaker"
+    },
+    {
+     "name": "vehicles_affected",
+     "type": "integer",
+     "nullable": true,
+     "description": "Number of vehicles"
+    },
+    {
+     "name": "issue",
+     "type": "string",
+     "description": "Defect"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "automaker",
+    "issue"
+   ]
+  },
+  {
+   "id": "sovereign_ratings",
+   "group": "Regulation and policy",
+   "task": "Sovereign credit rating or outlook changes by Moody's, S&P Global or Fitch between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "country",
+     "type": "string",
+     "description": "Country rated"
+    },
+    {
+     "name": "agency",
+     "type": "string",
+     "description": "Rating agency"
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "description": "upgrade, downgrade or outlook change, with new rating"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "country",
+    "agency"
+   ]
+  },
+  {
+   "id": "aviation_incidents",
+   "group": "World",
+   "task": "Accidents, crashes or emergency landings involving commercial airline flights reported between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "airline",
+     "type": "string",
+     "description": "Airline"
+    },
+    {
+     "name": "location",
+     "type": "string",
+     "description": "Where it happened"
+    },
+    {
+     "name": "what_happened",
+     "type": "string",
+     "description": "One-line description"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "airline",
+    "event_date"
+   ]
+  },
+  {
+   "id": "wildfire_evacuations",
+   "group": "World",
+   "task": "Wildfires that led to evacuation orders anywhere in the world between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "location",
+     "type": "string",
+     "description": "Area affected"
+    },
+    {
+     "name": "country",
+     "type": "string",
+     "description": "Country"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "location",
+    "country"
+   ]
+  },
+  {
+   "id": "deadly_floods",
+   "group": "World",
+   "task": "Floods that killed at least 5 people anywhere in the world between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "location",
+     "type": "string",
+     "description": "Region"
+    },
+    {
+     "name": "country",
+     "type": "string",
+     "description": "Country"
+    },
+    {
+     "name": "deaths",
+     "type": "integer",
+     "nullable": true,
+     "description": "Reported deaths"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "country",
+    "location"
+   ]
+  },
+  {
+   "id": "orbital_launches",
+   "group": "World",
+   "task": "Orbital rocket launches (successful or failed) anywhere in the world between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "provider",
+     "type": "string",
+     "description": "Launch provider"
+    },
+    {
+     "name": "rocket",
+     "type": "string",
+     "description": "Rocket"
+    },
+    {
+     "name": "mission",
+     "type": "string",
+     "nullable": true,
+     "description": "Mission or payload"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "rocket",
+    "event_date"
+   ]
+  },
+  {
+   "id": "national_elections",
+   "group": "World",
+   "task": "National elections or referendums held anywhere in the world between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "country",
+     "type": "string",
+     "description": "Country"
+    },
+    {
+     "name": "election_type",
+     "type": "string",
+     "description": "presidential, parliamentary, referendum, ..."
+    },
+    {
+     "name": "winner",
+     "type": "string",
+     "nullable": true,
+     "description": "Winner or outcome, if known"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "country",
+    "election_type"
+   ]
+  },
+  {
+   "id": "us_union_strikes",
+   "group": "World",
+   "task": "Strikes by workers in the United States that started or were announced between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "union",
+     "type": "string",
+     "description": "Union or group of workers"
+    },
+    {
+     "name": "employer",
+     "type": "string",
+     "description": "Employer or sector"
+    },
+    {
+     "name": "location",
+     "type": "string",
+     "nullable": true,
+     "description": "Where"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "employer"
+   ]
+  },
+  {
+   "id": "us_coach_firings",
+   "group": "World",
+   "task": "Head coaches or managers fired or who left their jobs in the NFL, NBA, MLB, NHL or MLS between 2026-10-25 and 2026-11-24.",
+   "fields": [
+    {
+     "name": "team",
+     "type": "string",
+     "description": "Team"
+    },
+    {
+     "name": "coach",
+     "type": "string",
+     "description": "Coach or manager"
+    },
+    {
+     "name": "league",
+     "type": "string",
+     "description": "League"
+    },
+    {
+     "name": "event_date",
+     "type": "string",
+     "description": "Date of the event or announcement, YYYY-MM-DD"
+    },
+    {
+     "name": "source_url",
+     "type": "string",
+     "description": "URL of a news article or official source that reports this row"
+    }
+   ],
+   "keyFields": [
+    "team"
+   ]
+  }
+ ]
+}
