@@ -41,7 +41,8 @@ benchmarks/                          # repository root
     │       ├── README.md            # results, what changed, deviations, weaknesses, errata
     │       ├── scores.md  queries.json  MANIFEST.json
     │       └── s?_queries.csv  s?_summary_by_system.csv  s?_metrics_per_query_window.csv  systems.csv
-    └── s2-everyday-search/          # same shape; shared helpers in lib/
+    ├── s2-everyday-search/          # same shape; shared helpers in lib/
+    └── a1-event-datasets/           # research agents building event datasets: run, judge, merge, score, export
 ```
 
 | Path | Committed | Contains |
@@ -55,7 +56,7 @@ benchmarks/                          # repository root
 
 | Thing | Convention | Example |
 |---|---|---|
-| Suite folder | `s<N>-<kebab-name>` | `s3-company-monitoring` |
+| Suite folder | `s<N>-<kebab-name>` for search suites, `a<N>-<kebab-name>` for agent suites | `s3-company-monitoring`, `a1-event-datasets` |
 | Run id | ISO date of the run start, as passed to `--run`; same string for `runs/`, `data/`, `results/` | `2026-11-24` |
 | Results folder | `benchmarks/<suite>/results/<run id>/` | `benchmarks/s1-event-recall/results/2026-11-24/` |
 | Git tag / Release | `<suite>/<run id>` | `s1-event-recall/2026-11-24` |
@@ -70,7 +71,7 @@ benchmarks/                          # repository root
 | Run an existing suite again | Section 5 from step 1, new run id | Reuse an old run id; edit `queries.json` |
 | Change the queries, judge model or prompt, windows, depth, or system settings | New run id. Update the suite's `METHOD.md`/`SYSTEMS.md`/`queries.json`. Add a CHANGELOG entry that says results are **not comparable** with earlier runs. State it in the new run README under "What changed". | Rerun an old id; present a changed method as a like-for-like trend |
 | Add a provider/system | Add it in the suite's `run.py` (S2: `lib/clients.py`) and document endpoint, parameters and why in `SYSTEMS.md` (best setting from its own docs, no per-vendor query tuning). Needs a new run. Disclose in `DISCLOSURE.md` if it changes who is tested. | Tune a query for one vendor |
-| Add a new suite | Create `benchmarks/s<N>-<name>/` with `README.md`, `METHOD.md`, `SYSTEMS.md`, `DATA.md`, `queries.json`, pipeline scripts and an empty `results/.gitkeep`. Keep scripts standard-library-only and path-relative (`HERE = Path(__file__).resolve().parent`, outputs in `HERE/runs` and `HERE/data`), so `publish_run.py` works unchanged. Add it to the root README suite table. | Create a new repo; write outside the suite folder |
+| Add a new suite | Create `benchmarks/s<N>-<name>/` (or `a<N>-<name>` for an agent suite) with `README.md`, `METHOD.md`, `SYSTEMS.md`, `DATA.md`, `queries.json`, pipeline scripts and an empty `results/.gitkeep`. Keep scripts standard-library-only and path-relative (`HERE = Path(__file__).resolve().parent`, outputs in `HERE/runs` and `HERE/data`), so `publish_run.py` works unchanged. Add it to the root README suite table. | Create a new repo; write outside the suite folder |
 | A published number is wrong | Add `## Errata` to that run's README: what was wrong, the corrected value, the date. Add a CHANGELOG line. If the data was wrong, publish a corrected **new** run and link both ways. | Edit tables in place; delete the run or the Release |
 | Someone asks for raw data | Share only what is in the Release zip or `results/`. | Share `runs/`, any Exa row, any snippet |
 | A file is over 5 MB | It goes in the Release zip, not in git. | Add Git LFS (it bills the repo owner per clone); commit the file |
@@ -96,6 +97,9 @@ Run these in order. Stop at the first failure and report it.
 | 11 | repo root | `git add benchmarks/<suite>/results/<run> && git commit` | commit on a branch, PR to `main` |
 | 12 | after merge | `gh release create <suite>/<run> dist/<zip> --title ... --notes ... --target main` | Release with the zip |
 | 13 | repo root | add a row to "Published runs" in `README.md` (newest first) and an entry to `CHANGELOG.md` | index updated |
+
+**A1** has no pool step: steps 2 to 6 are `run.py`, `judge.py`, `merge.py` and `score.py` (see its README). Its
+`judge.py` and `merge.py` keep their cache in `runs/<run>/cache/`; back it up with the run.
 
 Back up `runs/<run>/` and the full (non-public) export privately, outside this repo, so the run can be re-scored
 without re-spending API credits. Never in the Release.

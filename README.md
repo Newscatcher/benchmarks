@@ -12,6 +12,7 @@ run of a suite is a dated folder in that suite's `results/`.
 |---|---|---|---|
 | [`s1-event-recall`](benchmarks/s1-event-recall/) | How many real events does one news search bring back? | 50 event classes × 3 windows (24 h, 7 d, 30 d), top 50 results, 12 configurations from 5 providers | Recall@50 per search, distinct events |
 | [`s2-everyday-search`](benchmarks/s2-everyday-search/) | How good is the first page for the queries people and agents type most? | 60 frozen queries, 90 query-windows, top 10 results, 10 configurations from 4 providers | nDCG@10, counting each story once |
+| [`a1-event-datasets`](benchmarks/a1-event-datasets/) | Asked for every event of a kind in a period, how complete and how correct is the dataset a research agent returns? | 35 frozen tasks, one 30-day window, up to 50 rows (optionally 100), 6 configurations from 3 providers | F1 of distinct precision and pooled recall, averaged over tasks |
 
 Each suite folder holds its method (`METHOD.md`), the exact provider settings (`SYSTEMS.md`), the frozen queries, the
 pipeline and the table definitions (`DATA.md`). The pipelines use the Python standard library only.
@@ -29,8 +30,8 @@ Newest first. Add a row when you publish a run; see [AGENTS.md](AGENTS.md).
 ```bash
 cp .env.example .env            # fill in the keys you have; a system without a key is skipped
 set -a; . ./.env; set +a
-cd benchmarks/s1-event-recall   # or s2-everyday-search
-python3 run.py --run <run>      # then pool.py, judge.py, ... : the suite README lists the steps
+cd benchmarks/s1-event-recall   # or s2-everyday-search, a1-event-datasets
+python3 run.py --run <run>      # then the suite's other steps, listed in its README
 ```
 
 Cost and time per run are in each suite's README. Re-judging a pool can differ slightly, so keep the labels from the
